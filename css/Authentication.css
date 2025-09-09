@@ -1,0 +1,82 @@
+/* Page wrapper */
+.Background-Container {
+  background: linear-gradient(135deg, #f4f6f9, #e9edf2); /* light neutral gradient */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Headings */
+.Heading {
+  font-family: "Bree Serif", serif;
+  color: #1f3a93;        /* corporate blue */
+  font-weight: 700;
+  font-size: 38px;
+  text-align: center;
+  margin-bottom: 12px;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.Heading-Span {
+  color: #16a085;        /* teal accent */
+  font-style: italic;
+}
+
+.SubHeading {
+  font-family: "Roboto", sans-serif;
+  color: #2c3e50;        /* dark slate text */
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* Labels */
+.col-form-label {
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.form-check-label {
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+/* Inputs */
+input.form-control {
+  border-radius: 12px;
+  border: 2px solid #1f3a93;      /* match heading blue */
+  padding: 12px;
+  background-color: #ffffff;
+  color: #2c3e50;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+input.form-control:focus {
+  border-color: #16a085;
+  box-shadow: 0 0 8px rgba(22, 160, 133, 0.4);
+  outline: none;
+}
+
+/* Auth / Submit button */
+button.Auth-Button {
+  background: linear-gradient(90deg, #1f3a93, #16a085); /* blue → teal */
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+button.Auth-Button:hover {
+  filter: brightness(105%);
+  transform: translateY(-2px);
+}
+
+button.Auth-Button:active {
+  transform: translateY(2px);
+}

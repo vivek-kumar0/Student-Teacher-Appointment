@@ -1,0 +1,119 @@
+html { scroll-behavior: smooth; }
+
+.Background-Container {
+  background: linear-gradient(135deg, #f4f6f9, #e9edf2);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Navbar text */
+.Navbar-User {
+  font-size: 16px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Logout button */
+.Logout-Button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, #1f3a93, #16a085);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.Logout-Button:hover { filter: brightness(105%); }
+.Logout-Button:active { transform: translateY(2px); }
+
+.navbar-toggler { outline: none !important; }
+.navbar-toggler:active { transform: translateY(2px); }
+
+/* Headings */
+.Heading {
+  font-family: "Roboto", sans-serif;
+  color: #1f3a93;
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Divider */
+hr {
+  background-color: #16a085;
+  height: 3px;
+  border: none;
+  margin: 20px 0;
+}
+
+/* Cards */
+.Card {
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.Card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+.Card-Heading {
+  font-family: "Roboto", sans-serif;
+  color: #1f3a93;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.Card-Text {
+  font-family: "Roboto", sans-serif;
+  color: #2c3e50;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Equal height for all cards inside .row.d-flex */
+.row.d-flex > [class*="col-"] { display: flex; }
+.row.d-flex .Card {
+  flex: 1 1 auto;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Buttons */
+.Button {
+  color: #ffffff;
+  background: linear-gradient(90deg, #1f3a93, #16a085);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.Button:hover {
+  filter: brightness(110%);
+  transform: translateY(-2px);
+}
+.Button:active { transform: translateY(2px); }
+
+/* Tables */
+.Table-Rows { background-color: #f9fbfd; }
+.Table-Headers {
+  background-color: #1f3a93;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Responsive tweaks */
+@media (max-width: 426px) {
+  .Background-Container { min-height: auto; padding: 10px; }
+}
+@media (width: 320px) { .Card { width: 90%; } }
+@media (max-width: 768px) { .Logout-Button:hover { filter: none; } }

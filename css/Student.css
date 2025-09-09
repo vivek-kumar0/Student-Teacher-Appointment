@@ -1,0 +1,83 @@
+/* Main background container */
+.Background-Container {
+  background: linear-gradient(135deg, #f4f6f9, #e9edf2);
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Make modal dialogs nearly full width on small screens */
+.modal-dialog.custom-width {
+  max-width: 95%;
+}
+
+/* Chat / hero image wrapper */
+.Background-Chat-Image {
+  background-image: url("https://images.unsplash.com/photo-1593642532973-d31b6557fa68?auto=format&fit=crop&w=1350&q=80");
+  background-size: cover;
+  background-position: center;
+  border-radius: 16px;
+  height: 80vh;
+  width: 100%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+/* Message input field */
+.Messages-Form {
+  width: 100%;
+  border: 2px solid #1f3a93;          /* corporate blue border */
+  height: 45px;
+  border-radius: 25px;
+  outline: none !important;
+  padding: 0 18px;
+  font-size: 16px;
+  background-color: #ffffff;
+  color: #1f3a93;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.Messages-Form:focus {
+  border-color: #16a085;              /* teal accent on focus */
+  box-shadow: 0 0 10px rgba(22, 160, 133, 0.5);
+}
+
+/* Single message bubble */
+.Text-Container {
+  background-color: #ffffff;
+  width: 22%;
+  padding: 10px 12px;
+  text-align: center;
+  border-radius: 16px;
+  border-top-right-radius: 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  margin-bottom: 12px;
+}
+
+.Messages-Text {
+  font-family: "Roboto", sans-serif;
+  color: #2c3e50;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+/* Small-screen tweaks */
+@media (max-width: 425px) {
+  .Background-Container {
+    min-height: auto;
+    padding: 10px;
+  }
+
+  .Text-Container {
+    width: 80%;
+    font-size: 15px;
+  }
+
+  .Messages-Form {
+    height: 40px;
+    font-size: 15px;
+  }
+}

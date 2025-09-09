@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+        crossorigin="anonymous" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="../css/Admin.css" />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/ac42c3b1f7.js" crossorigin="anonymous"></script>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.3/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.3/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.3/firebase-firestore.js"></script>
+
+  <!-- Project JS -->
+  <script type="module" src="../javascript/firebase-config.js"></script>
+  <script type="module" src="../javascript/Admin.js"></script>
+  <script type="module" src="../javascript/Authentication.js"></script>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color:#455a64">
+    <a class="navbar-brand" href="#">Admin Dashboard</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarNav" aria-controls="navbarNav"
+            aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ml-auto">
+        <li class="Navbar-User mt-3 mt-lg-0">
+          Signed In As: <span id="UserName"></span>
+          <button id="logoutButton" class="Logout-Button ml-3">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="Background-Container">
+    <!-- Status -->
+    <div class="container">
+      <div class="row">
+        <div class="col-12 mt-2">
+          <h1 class="Heading">Status</h1>
+        </div>
+      </div>
+    </div>
+    <hr class="mt-0" />
+
+    <!-- Cards Row -->
+    <div class="container">
+      <div class="row d-flex justify-content-center">
+        <!-- Teachers -->
+        <div class="col-12 col-md-3 text-center mt-2 d-flex">
+          <div class="Card rounded shadow ml-auto mr-auto pt-2 flex-fill">
+            <h1 class="Card-Heading">Total Teachers</h1>
+            <p id="TeacherNumber" class="Card-Text">0</p>
+            <hr />
+            <button class="Button" data-toggle="modal" data-target="#staticBackdrop">
+              Add Teacher
+            </button>
+          </div>
+        </div>
+        <!-- Students -->
+        <div class="col-12 col-md-3 text-center mt-2 d-flex">
+          <div class="Card rounded shadow ml-auto mr-auto pt-2 flex-fill">
+            <h1 class="Card-Heading">Total Students</h1>
+            <p id="StudentNumber" class="Card-Text">0</p>
+            <hr />
+            <a href="#AllStudents"><button class="Button">View Students</button></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- All Teachers Table -->
+    <div class="container mt-4">
+      <div class="row">
+        <div class="col-12">
+          <h1 class="Heading">All Teachers</h1>
+        </div>
+      </div>
+    </div>
+    <hr class="mt-0" />
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <div class="table-responsive rounded">
+            <table class="table shadow table-hover bg-light rounded">
+              <thead>
+                <tr class="Table-Headers">
+                  <th>S.No</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Department</th>
+                  <th>Subject</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody class="Table-Rows" id="TeacherTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pending Student Requests -->
+    <div class="container mt-4">
+      <div class="row">
+        <div class="col-12">
+          <h1 class="Heading">Pending Student Requests</h1>
+        </div>
+      </div>
+    </div>
+    <hr class="mt-0" />
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <div class="table-responsive rounded">
+            <table class="table shadow table-hover bg-light rounded">
+              <thead>
+                <tr class="Table-Headers text-center">
+                  <th>S.No</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Admit</th>
+                  <th>Reject</th>
+                </tr>
+              </thead>
+              <tbody class="Table-Rows" id="ConfirmTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- All Students Table -->
+    <div class="container mt-4" id="AllStudents">
+      <div class="row">
+        <div class="col-12">
+          <h1 class="Heading">All Students</h1>
+        </div>
+      </div>
+    </div>
+    <hr class="mt-0" />
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <div class="table-responsive rounded">
+            <table class="table shadow table-hover bg-light rounded">
+              <thead>
+                <tr class="Table-Headers text-center">
+                  <th>S.No</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                </tr>
+              </thead>
+              <tbody class="Table-Rows" id="StudentsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="staticBackdrop" data-backdrop="static" data-keyboard="false" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Fill Teacher Details</h5>
+          <button type="button" class="close" data-dismiss="modal">
+            <span>&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <!-- Your form fields exactly as before -->
+          <!-- ... -->
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button id="TeacherSignUpButton" class="btn btn-primary">Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>

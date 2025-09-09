@@ -1,0 +1,178 @@
+html {
+  scroll-behavior: smooth;
+  font-family: "Roboto", sans-serif;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #5072ec;       
+  color: #fff;
+  padding: 20px 20px 12px;          
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  border-bottom: 3px solid #16a085; 
+  z-index: 999;
+}
+
+/* Brand / Logo */
+.navbar .brand {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+/* Navigation Links */
+.navbar .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar .nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 6px 0;
+  transition: color 0.3s ease;
+}
+
+.navbar .nav-links a:hover {
+  color: #16a085;
+}
+
+/* Optional CTA Button in Navbar */
+.navbar .btn-primary {
+  background-color: #16a085;
+  color: #fff;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.navbar .btn-primary:hover {
+  filter: brightness(108%);
+  transform: translateY(-1px);
+}
+
+/* ===== PAGE BACKGROUND ===== */
+.Background-Container {
+  padding-top: 90px;                
+  background-color: #f5f7fa;
+  min-height: 100vh;
+}
+
+/* ===== HEADINGS ===== */
+.Heading {
+  font-family: "Bree Serif", serif;
+  color: #1f3a93;
+  font-weight: 700;
+  font-size: 38px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.Heading-Span {
+  color: #16a085;
+  font-style: italic;
+}
+
+/* ===== CARDS ===== */
+.Card {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  width: 100%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 25px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.Card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Card Image */
+.Image {
+  width: 100%;
+  border-radius: 12px 12px 0 0;
+  object-fit: cover;
+}
+
+/* Card Title */
+.Card-Title {
+  font-size: 22px;
+  color: #1f3a93;
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  background-color: #16a085;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  filter: brightness(105%);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(2px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+
+  .navbar .nav-links {
+    flex-direction: column;
+    width: 100%;
+    margin-top: 10px;
+    gap: 12px;
+  }
+
+  .navbar .btn-primary {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 425px) {
+  .Background-Container {
+    padding: 15px;
+  }
+
+  .Heading {
+    font-size: 26px;
+  }
+
+  .Card-Title {
+    font-size: 18px;
+  }
+
+  .btn {
+    padding: 8px 16px;
+  }
+}
